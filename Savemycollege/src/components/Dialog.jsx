@@ -17,14 +17,19 @@ export default function Dialog({
     if (!scroller) return undefined;
 
     const mobileQuery = window.matchMedia(
-      "(max-width: 700px), (max-height: 520px)",
+      "(max-width: 700px), (max-height: 720px)",
     );
-    const motionQuery = window.matchMedia("(prefers-reduced-motion: no-preference)");
+    const motionQuery = window.matchMedia(
+      "(prefers-reduced-motion: no-preference)",
+    );
     const supportsViewTimeline = CSS.supports(
       "(animation-timeline: view()) and (animation-range: entry)",
     );
     const supportsScrollState = CSS.supports("container-type", "scroll-state");
-    const supportsScrollTimeline = CSS.supports("animation-timeline", "scroll()");
+    const supportsScrollTimeline = CSS.supports(
+      "animation-timeline",
+      "scroll()",
+    );
 
     let revealObserver = null;
     let shadowObserver = null;
@@ -50,7 +55,11 @@ export default function Dialog({
       paragraphs.forEach((p) => revealObserver.observe(p));
     }
 
-    if (mobileQuery.matches && !supportsScrollState && !supportsScrollTimeline) {
+    if (
+      mobileQuery.matches &&
+      !supportsScrollState &&
+      !supportsScrollTimeline
+    ) {
       const start = document.createElement("span");
       const end = document.createElement("span");
       start.setAttribute("aria-hidden", "true");
