@@ -178,12 +178,6 @@ export default function Dialog({
             </button>
           </div>
         )}
-
-        {type !== "exit" && (
-          <button className="dialog__action" onClick={onClose}>
-            CONFIRM
-          </button>
-        )}
       </section>
     </div>
   );
