@@ -1,3 +1,5 @@
+import { useEffect, useRef } from "react";
+
 export default function Dialog({
   type,
   onClose,
@@ -7,6 +9,81 @@ export default function Dialog({
   setQuality,
   onReturnToMenu,
 }) {
+  const aboutScrollRef = useRef(null);
+
+  useEffect(() => {
+    if (type !== "about") return undefined;
+    const scroller = aboutScrollRef.current;
+    if (!scroller) return undefined;
+
+    const mobileQuery = window.matchMedia(
+      "(max-width: 700px), (max-height: 520px)",
+    );
+    const motionQuery = window.matchMedia("(prefers-reduced-motion: no-preference)");
+    const supportsViewTimeline = CSS.supports(
+      "(animation-timeline: view()) and (animation-range: entry)",
+    );
+    const supportsScrollState = CSS.supports("container-type", "scroll-state");
+    const supportsScrollTimeline = CSS.supports("animation-timeline", "scroll()");
+
+    let revealObserver = null;
+    let shadowObserver = null;
+    const sentinels = [];
+
+    if (mobileQuery.matches && motionQuery.matches && !supportsViewTimeline) {
+      const paragraphs = Array.from(scroller.querySelectorAll("p"));
+      revealObserver = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            const ratio = entry.intersectionRatio;
+            const translateY = (1 - ratio) * 14;
+            const scale = 0.97 + ratio * 0.03;
+            entry.target.style.opacity = String(0.25 + ratio * 0.75);
+            entry.target.style.transform = `translateY(${translateY.toFixed(2)}px) scale(${scale.toFixed(4)})`;
+          }
+        },
+        {
+          root: scroller,
+          threshold: Array.from({ length: 21 }, (_, i) => i / 20),
+        },
+      );
+      paragraphs.forEach((p) => revealObserver.observe(p));
+    }
+
+    if (mobileQuery.matches && !supportsScrollState && !supportsScrollTimeline) {
+      const start = document.createElement("span");
+      const end = document.createElement("span");
+      start.setAttribute("aria-hidden", "true");
+      end.setAttribute("aria-hidden", "true");
+      start.style.cssText = "display:block;min-height:1px;pointer-events:none;";
+      end.style.cssText = "display:block;min-height:1px;pointer-events:none;";
+      scroller.prepend(start);
+      scroller.append(end);
+      sentinels.push(start, end);
+
+      shadowObserver = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            scroller.classList.toggle(
+              entry.target === start ? "more-start" : "more-end",
+              !entry.isIntersecting,
+            );
+          }
+        },
+        { root: scroller },
+      );
+      shadowObserver.observe(start);
+      shadowObserver.observe(end);
+    }
+
+    return () => {
+      revealObserver?.disconnect();
+      shadowObserver?.disconnect();
+      sentinels.forEach((el) => el.remove());
+      scroller.classList.remove("more-start", "more-end");
+    };
+  }, [type]);
+
   const titles = {
     settings: "FIELD SETTINGS",
     about: "THE OUTBREAK",
@@ -21,7 +98,7 @@ export default function Dialog({
       }}
     >
       <section
-        className="dialog"
+        className={`dialog dialog--${type}`}
         role="dialog"
         aria-modal="true"
         aria-labelledby="dialog-title"
@@ -68,7 +145,7 @@ export default function Dialog({
         )}
 
         {type === "about" && (
-          <div className="dialog-copy">
+          <div className="dialog-copy" ref={aboutScrollRef}>
             <p>
               An early cinematic prototype for <b>ARYA: ZOMBIE APOCALYPSE</b>,
               set at Arya College of Engineering, Jaipur.
