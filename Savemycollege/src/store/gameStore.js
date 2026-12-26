@@ -6,7 +6,7 @@ const WEAPON_LOADOUT = [
     label: 'ARYA / FIELD RIFLE',
     capacity: 30,
     magazine: 30,
-    reserve: 900000,
+    reserve: 900,
     reloadDuration: 90,
   },
   {
