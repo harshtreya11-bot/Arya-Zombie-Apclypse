@@ -6,16 +6,16 @@ const WEAPON_LOADOUT = [
     label: 'ARYA / FIELD RIFLE',
     capacity: 30,
     magazine: 30,
-    reserve: 90,
-    reloadDuration: 1150,
+    reserve: 900000,
+    reloadDuration: 90,
   },
   {
     id: 'sidearm',
     label: 'ARYA / SIDEARM',
     capacity: 12,
     magazine: 12,
-    reserve: 48,
-    reloadDuration: 900,
+    reserve: 900,
+    reloadDuration: 90,
   },
 ];
 
