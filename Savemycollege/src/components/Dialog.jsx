@@ -17,7 +17,7 @@ export default function Dialog({
     if (!scroller) return undefined;
 
     const mobileQuery = window.matchMedia(
-      "(max-width: 700px), (max-height: 720px)",
+      "(max-width: 700px), (max-height: 900px)",
     );
     const motionQuery = window.matchMedia(
       "(prefers-reduced-motion: no-preference)",
@@ -65,8 +65,8 @@ export default function Dialog({
       start.setAttribute("aria-hidden", "true");
       end.setAttribute("aria-hidden", "true");
       start.style.cssText =
-        "display:block;min-height:10px;pointer-events:none;";
-      end.style.cssText = "display:block;min-height:10px;pointer-events:none;";
+        "display:block;min-height:100px;pointer-events:none;";
+      end.style.cssText = "display:block;min-height:100px;pointer-events:none;";
       scroller.prepend(start);
       scroller.append(end);
       sentinels.push(start, end);
