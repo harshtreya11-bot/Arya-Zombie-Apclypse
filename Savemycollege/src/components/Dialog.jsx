@@ -64,8 +64,9 @@ export default function Dialog({
       const end = document.createElement("span");
       start.setAttribute("aria-hidden", "true");
       end.setAttribute("aria-hidden", "true");
-      start.style.cssText = "display:block;min-height:1px;pointer-events:none;";
-      end.style.cssText = "display:block;min-height:1px;pointer-events:none;";
+      start.style.cssText =
+        "display:block;min-height:10px;pointer-events:none;";
+      end.style.cssText = "display:block;min-height:10px;pointer-events:none;";
       scroller.prepend(start);
       scroller.append(end);
       sentinels.push(start, end);
